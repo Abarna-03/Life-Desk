@@ -25,7 +25,7 @@ React frontend and the `/api` routes, backed by PostgreSQL. This deploys as
 ## Manual setup (without the Blueprint)
 
 1. **Web service:** New + → Web Service → connect the repo. Set:
-   - **Root Directory:** `Life Desk`
+   - **Root Directory:** _(leave blank — the app is at the repo root)_
    - **Build Command:** `npm --prefix server install && npm --prefix client install && npm --prefix client run build`
    - **Start Command:** `npm --prefix server run migrate && npm --prefix server run start`
    - **Health Check Path:** `/api/health`
@@ -51,7 +51,6 @@ React frontend and the `/api` routes, backed by PostgreSQL. This deploys as
 
 ## Local development
 ```bash
-cd "Life Desk"
 npm run install:all     # root + server + client deps
 cp server/.env.example server/.env   # then fill in local DB creds
 npm run migrate         # create tables

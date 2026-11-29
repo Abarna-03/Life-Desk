@@ -12,8 +12,7 @@ services:
     name: lifedesk
     runtime: node
     plan: free
-    # The app lives in the nested "Life Desk" folder inside the repo.
-    rootDir: "Life Desk"
+    # The app lives at the repo root (client/ + server/).
     # Install server + client deps, then build the React app into client/dist.
     buildCommand: npm --prefix server install && npm --prefix client install && npm --prefix client run build
     # Run idempotent migrations, then start the Express server (which also

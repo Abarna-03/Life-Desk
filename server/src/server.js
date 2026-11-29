@@ -36,7 +36,7 @@ app.use('/api/notifications', notificationsRoutes);
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'healthy',
-    app: 'LifeHub / LifeDesk REST API',
+    app: 'LifeDesk REST API',
     modules: ['LifeAdmin (Vault)', 'SubSave (Renewals)', 'FixFlow (Repairs)', 'Smart Timeline', 'Analytics'],
     timestamp: new Date(),
   });

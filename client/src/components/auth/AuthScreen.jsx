@@ -292,7 +292,7 @@ export default function AuthScreen({
           )}
           {authMode === 'login' && (
             <span>
-              New to LifeHub?{' '}
+              New to LifeDesk?{' '}
               <button
                 type="button"
                 onClick={() => {

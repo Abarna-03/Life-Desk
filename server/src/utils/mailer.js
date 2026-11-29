@@ -81,16 +81,16 @@ export async function sendPasswordResetEmail({ toEmail, userName, resetCode, res
   try {
     const transporter = await getTransporter();
 
-    const fromAddress = process.env.EMAIL_FROM || process.env.EMAIL_USER || '"LifeHub Support" <no-reply@lifehub.local>';
+    const fromAddress = process.env.EMAIL_FROM || process.env.EMAIL_USER || '"LifeDesk Support" <no-reply@lifedesk.local>';
 
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 580px; margin: 0 auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 12px; background: #ffffff;">
         <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 20px;">
-          <h2 style="margin: 0; color: #4f46e5; font-size: 22px;">LifeHub</h2>
+          <h2 style="margin: 0; color: #4f46e5; font-size: 22px;">LifeDesk</h2>
         </div>
         <p style="font-size: 16px; color: #1e293b; margin-bottom: 12px;">Hello ${userName || 'there'},</p>
         <p style="font-size: 14px; color: #475569; line-height: 1.5; margin-bottom: 20px;">
-          We received a request to reset the password for your LifeHub account (<strong>${toEmail}</strong>).
+          We received a request to reset the password for your LifeDesk account (<strong>${toEmail}</strong>).
         </p>
 
         <div style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 8px; padding: 16px; text-align: center; margin: 24px 0;">
@@ -118,7 +118,7 @@ export async function sendPasswordResetEmail({ toEmail, userName, resetCode, res
     const info = await transporter.sendMail({
       from: fromAddress,
       to: toEmail,
-      subject: `Your LifeHub Password Reset Code: ${resetCode}`,
+      subject: `Your LifeDesk Password Reset Code: ${resetCode}`,
       text: `Hello ${userName || ''},\n\nYour 6-digit password reset code is: ${resetCode}\n\nThis code will expire in 15 minutes.\n\nDirect reset link: ${resetLink}\n\nIf you did not request this, please ignore this email.`,
       html: htmlContent,
     });
